@@ -1,3 +1,53 @@
+// The default and translated routes have different stage renderers; share the overlay.
+(() => {
+  const picker = document.querySelector(".prediction-view");
+  const map = document.querySelector(".system-route-map");
+  const title = map?.querySelector("#stage-inspector-title");
+  if (!picker || !title) return;
+  const { label, stages } = JSON.parse(picker.querySelector("#prediction-view-data").textContent);
+  const options = picker.querySelectorAll("button[data-view]");
+  const entries = map.querySelectorAll("[data-stage-key]");
+  const detail = document.createElement("div");
+  detail.className = "prediction-detail";
+  detail.hidden = true;
+  const heading = document.createElement("strong");
+  heading.textContent = label;
+  const text = document.createElement("p");
+  detail.append(heading, text);
+  title.after(detail);
+
+  const notes = [];
+  map.querySelectorAll("[data-flow-node]").forEach((node) => {
+    const copy = stages[node.dataset.flowNode];
+    if (!copy) return;
+    const note = document.createElement("small");
+    note.className = "prediction-note";
+    note.textContent = copy;
+    note.hidden = true;
+    node.querySelector("small").after(note);
+    notes.push(note);
+  });
+
+  const show = (key) => {
+    const inspector = title.closest(".system-route-inspector");
+    if (inspector) inspector.scrollTop = 0;
+    text.textContent = key === "6" ? stages["key-part"] + " " + stages[key] : stages[key];
+  };
+  entries.forEach((entry) => {
+    entry.addEventListener("click", () => show(entry.dataset.stageKey));
+    entry.addEventListener("focus", () => show(entry.dataset.stageKey));
+  });
+  options.forEach((option) => option.addEventListener("click", () => {
+    const active = option.dataset.view === "prediction";
+    options.forEach((item) => item.setAttribute("aria-pressed", String(item === option)));
+    notes.forEach((note) => { note.hidden = !active; });
+    show(map.querySelector("[data-stage-key].is-selected")?.dataset.stageKey || "1");
+    detail.hidden = !active;
+    requestAnimationFrame(() => window.dispatchEvent(new Event("resize")));
+  }));
+  picker.hidden = false;
+})();
+
 (() => {
   const root = document.querySelector("[data-system-route-interactive]");
   const dataNode = document.getElementById("system-route-data");
@@ -125,6 +175,12 @@
       const from = nodeBox(fromKey);
       const to = nodeBox(toKey);
       if (!from || !to) return;
+      const stop = fromKey === "feasibility-decision" && nodeBox("stop");
+      if (stop && stop.top >= from.bottom) {
+        const x = (from.left + stop.left) / 2;
+        addPath("system-flow-path-forward", `M ${x} ${from.bottom} V ${to.top}`);
+        return;
+      }
       const movingDown = to.centerY >= from.centerY;
       const startY = movingDown ? from.bottom : from.top;
       const endY = movingDown ? to.top : to.bottom;
@@ -146,7 +202,9 @@
       const from = nodeBox(fromKey);
       const to = nodeBox(toKey);
       if (!from || !to) return;
-      addPath("system-flow-path-stop", `M ${from.right} ${from.centerY} H ${to.left}`);
+      addPath("system-flow-path-stop", to.top >= from.bottom
+        ? `M ${to.centerX} ${from.bottom} V ${to.top}`
+        : `M ${from.right} ${from.centerY} H ${to.left}`);
     };
 
     paths.replaceChildren();
