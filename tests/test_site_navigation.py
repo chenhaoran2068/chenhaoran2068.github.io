@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import re
 import unittest
 from html.parser import HTMLParser
@@ -632,6 +633,33 @@ class SiteNavigationTests(unittest.TestCase):
             self.assertIn("governed-engineering", page)
             self.assertIn('id="stage-inspector-guides"', page)
             self.assertIn('"guidesTitle"', page)
+
+    def test_prediction_view_extends_the_existing_route_in_each_language(self) -> None:
+        keys = {str(stage) for stage in range(1, 12)} | {"key-part"}
+        for suffix in ("", ".en", ".ja"):
+            with self.subTest(suffix=suffix):
+                source = DOCS_ROOT / "systems" / f"governed-research-workflow{suffix}.md"
+                page = source.read_text(encoding="utf-8")
+                self.assertEqual(page.count('id="prediction-view-data"'), 1)
+                self.assertEqual(page.count('data-view="general"'), 1)
+                self.assertEqual(page.count('data-view="prediction"'), 1)
+                raw = page.split('id="prediction-view-data">', 1)[1].split("</script>", 1)[0]
+                data = json.loads(raw)
+                self.assertTrue(data["label"].strip())
+                self.assertEqual(set(data["stages"]), keys)
+                self.assertTrue(all(value.strip() for value in data["stages"].values()))
+                self.assertIn("TRIPOD+AI", raw)
+                self.assertIn("PROBAST+AI", raw)
+
+    def test_translations_link_to_shared_release_history_and_layout(self) -> None:
+        versions = {note.stem for note in (DOCS_ROOT / "release").glob("RELEASE_NOTES_*.md")}
+        for suffix, prefix in (("", "../"), (".en", "../../"), (".ja", "../../")):
+            with self.subTest(suffix=suffix):
+                history = (DOCS_ROOT / f"releases{suffix}.md").read_text(encoding="utf-8")
+                for name in versions:
+                    self.assertIn(f'href="{prefix}release/{name}/"', history)
+                system = DOCS_ROOT / "systems" / f"governed-research-workflow{suffix}.md"
+                self.assertEqual(system.read_text(encoding="utf-8").count('id="study-layout-title"'), 1)
 
     def test_localized_system_pages_describe_v1_18_capabilities(self) -> None:
         pages = []

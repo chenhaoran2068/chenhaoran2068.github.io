@@ -51,13 +51,14 @@
 
 <section class="component-section" aria-labelledby="joint-review-title">
   <div class="section-header">
-    <div><p class="section-context">v1.15 新增</p><h2 id="joint-review-title">把联合审查的顺序写清楚</h2></div>
-    <p>适合观察性实证原始研究的默认审查配置。</p>
+    <div><p class="section-context">联合审查</p><h2 id="joint-review-title">先确定审查顺序</h2></div>
+    <p>适用于第 08 阶段，也用于返修后复查。</p>
   </div>
   <div class="boundary-grid">
-    <div><h3>先由人选配置</h3><p>先确认这项研究适用哪一种审查配置。当前默认配置只面向观察性实证原始研究；试验、因果效应、预测模型、系统综述、定性或方法学研究等，需要另定专项配置。</p></div>
-    <div><h3>再写出审查顺序</h3><p>把设计与治理事实、数据定义与执行、结果权威、Results、Methods、Discussion、Introduction、摘要和投稿材料依次列入审查计划。后面的修改影响前面已确认的部分时，记录重新审查，而不是静默沿用旧结论。</p></div>
-    <div><h3>它只管理计划记录</h3><p>v1.15 只提供空模板、结构校验和重新打开审查的记录方式。它不自动选择配置，不读取 Study、数据、代码、结果或手稿，也不判断审查是否通过。</p></div>
+    <div><h3>谁来选择？</h3><p>研究人员确认审查方案。一般观察性研究可用通用顺序。预测模型有对应的专项检查；试验、因果效应、系统综述、定性和方法学研究需另行确认。</p></div>
+    <div><h3>先核对结果从哪里来</h3><p>先看研究设计、批准范围和数据定义，再核对代码、运行记录和结果。之后依次看结果正文与图表、方法、讨论、引言、摘要和投稿材料。</p></div>
+    <div><h3>临床预测模型多查哪几项？</h3><p>先核对预测时间和可用信息，再查模型验证是否独立、概率是否准确。做预警时，还要核对漏报、误报和提前量。</p></div>
+    <div><h3>改动后复查哪些内容？</h3><p>例如检验结果在预测后才回报，就要重新检查输入、受影响的分析和相关结论。只改一个错别字不需要重跑模型。校验工具只查计划记录，审查是否通过由人决定。</p></div>
   </div>
 </section>
 
@@ -119,6 +120,14 @@
     <div><p class="section-context">人机协作路线</p><h2 id="collaboration-route-title">研究如何推进</h2></div>
   </div>
 
+  <div class="prediction-view" hidden>
+    <span id="prediction-view-label">研究类型</span>
+    <div class="prediction-choices" role="group" aria-labelledby="prediction-view-label">
+      <button type="button" aria-pressed="true" data-view="general">通用研究</button>
+      <button type="button" aria-pressed="false" data-view="prediction">临床预测模型</button>
+    </div>
+    <script type="application/json" id="prediction-view-data">{"label":"临床预测模型 · 候选预览","stages":{"1":"新研究先说清要预测谁的什么结局。已有研究可以从当前任务继续。","2":"确认哪些资料可以用。需要独立验证时，先分清哪些数据不能参与建模。","3":"谁会在什么时点用这个风险值？先看看已有模型能否回答问题。","4":"确定预测时点、结局和可用信息，再选开发、验证或更新。做预警还要约定多久预测一次。","5":"把样本量依据、数据分工、缺失处理和验证计划写进方案。","6":"训练、调参与最终评价分开。外部验证先保留原模型的结果，更新后另报。","7":"除了风险排序，还要展示预测概率是否准确。预警研究补充漏报、提前量和误报负担。","8":"先查时间窗和输入，再查代码、模型与评价。最后把可支持的结论逐一对回结果。","9":"对照 TRIPOD+AI 查漏报。研究质量和偏倚风险另用 PROBAST+AI 审查。","10":"审稿人若要求重新校准，保留原始验证，另列调整后的表现和受影响的图表。","11":"保留模型版本、输入定义和可复核的示例。模型发表不代表获准临床使用。","key-part":"核对可观察的事件数、信息延迟和验证条件。不要拿独立测试集反复试效果。"}}</script>
+  </div>
   <div class="system-route-map" aria-label="研究阶段与专项 Skill 的关系图">
     <div class="system-route-board">
       <div class="system-route-trunk">
@@ -415,6 +424,12 @@
         const from = getNodeBox(fromKey);
         const to = getNodeBox(toKey);
         if (!from || !to) return;
+        const stop = fromKey === "feasibility-decision" && getNodeBox("stop");
+        if (stop && stop.top >= from.bottom) {
+          const x = (from.left + stop.left) / 2;
+          addPath("system-flow-path-forward", `M ${x} ${from.bottom} V ${to.top}`);
+          return;
+        }
         const sameLane = Math.abs(to.centerY - from.centerY) < 18;
         if (sameLane) {
           const movingRight = to.centerX >= from.centerX;
@@ -454,7 +469,9 @@
         if (!from || !to) return;
         addPath(
           "system-flow-path-stop",
-          `M ${from.right} ${from.centerY} H ${to.left}`
+          to.top >= from.bottom
+            ? `M ${to.centerX} ${from.bottom} V ${to.top}`
+            : `M ${from.right} ${from.centerY} H ${to.left}`
         );
       };
 
