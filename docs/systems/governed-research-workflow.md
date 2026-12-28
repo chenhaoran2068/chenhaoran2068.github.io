@@ -8,8 +8,8 @@
 
 <section class="component-section component-summary system-summary">
   <p>当一项研究需要持续保存方案、运行、结果、手稿和返修材料时，使用这个 System。它规定这些材料在 Study 内怎样组织，也保留关键决定的来处。</p>
-  <p>v1.21.2 仅更新与 Framework v0.6.0 的精确兼容关系；工作区布局审查仍需由使用者主动点名，不会自动扫描、移动或清理任何 Study 材料。</p>
-  <div class="release-stamp"><span>当前公开 Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.21.2">v1.21.2</a></strong></div>
+  <p>使用 v1.22.0 时，AI 会根据你描述的任务识别临床预测模型研究，在原有流程中补充相应检查。新研究先确认路线，已有研究从当前任务继续。比如验证外院模型时，先看原模型的表现，再单独报告本地调整后的结果。</p><p>工作区布局审查仍需由使用者主动点名，不会自动扫描、移动或清理任何 Study 材料。</p>
+  <div class="release-stamp"><span>当前公开 Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.22.0">v1.22.0</a></strong></div>
 </section>
 
 <section class="component-section" aria-labelledby="study-root-naming-title">
@@ -57,7 +57,7 @@
   <div class="boundary-grid">
     <div><h3>谁来选择？</h3><p>研究人员确认审查方案。一般观察性研究可用通用顺序。预测模型有对应的专项检查；试验、因果效应、系统综述、定性和方法学研究需另行确认。</p></div>
     <div><h3>先核对结果从哪里来</h3><p>先看研究设计、批准范围和数据定义，再核对代码、运行记录和结果。之后依次看结果正文与图表、方法、讨论、引言、摘要和投稿材料。</p></div>
-    <div><h3>临床预测模型多查哪几项？</h3><p>先核对预测时间和可用信息，再查模型验证是否独立、概率是否准确。做预警时，还要核对漏报、误报和提前量。</p></div>
+    <div><h3>临床预测模型多查哪几项？</h3><p>先核对预测时间和可用信息，再查模型验证是否独立、概率是否准确。做预警时，还要核对漏报、误报和提前量。 <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.22.0/assets/clinical-prediction-worksheet.md">预测模型工作表</a></p></div>
     <div><h3>改动后复查哪些内容？</h3><p>例如检验结果在预测后才回报，就要重新检查输入、受影响的分析和相关结论。只改一个错别字不需要重跑模型。校验工具只查计划记录，审查是否通过由人决定。</p></div>
   </div>
 </section>
@@ -121,12 +121,12 @@
   </div>
 
   <div class="prediction-view" hidden>
-    <span id="prediction-view-label">研究类型</span>
+    <span id="prediction-view-label">流程示例</span>
     <div class="prediction-choices" role="group" aria-labelledby="prediction-view-label">
       <button type="button" aria-pressed="true" data-view="general">通用研究</button>
       <button type="button" aria-pressed="false" data-view="prediction">临床预测模型</button>
     </div>
-    <script type="application/json" id="prediction-view-data">{"label":"临床预测模型 · 候选预览","stages":{"1":"新研究先说清要预测谁的什么结局。已有研究可以从当前任务继续。","2":"确认哪些资料可以用。需要独立验证时，先分清哪些数据不能参与建模。","3":"谁会在什么时点用这个风险值？先看看已有模型能否回答问题。","4":"确定预测时点、结局和可用信息，再选开发、验证或更新。做预警还要约定多久预测一次。","5":"把样本量依据、数据分工、缺失处理和验证计划写进方案。","6":"训练、调参与最终评价分开。外部验证先保留原模型的结果，更新后另报。","7":"除了风险排序，还要展示预测概率是否准确。预警研究补充漏报、提前量和误报负担。","8":"先查时间窗和输入，再查代码、模型与评价。最后把可支持的结论逐一对回结果。","9":"对照 TRIPOD+AI 查漏报。研究质量和偏倚风险另用 PROBAST+AI 审查。","10":"审稿人若要求重新校准，保留原始验证，另列调整后的表现和受影响的图表。","11":"保留模型版本、输入定义和可复核的示例。模型发表不代表获准临床使用。","key-part":"核对可观察的事件数、信息延迟和验证条件。不要拿独立测试集反复试效果。"}}</script>
+    <script type="application/json" id="prediction-view-data">{"label":"临床预测模型","stages":{"1":"新研究先说清要预测谁的什么结局。已有研究可以从当前任务继续。","2":"确认哪些资料可以用。需要独立验证时，先分清哪些数据不能参与建模。","3":"谁会在什么时点用这个风险值？先看看已有模型能否回答问题。","4":"确定预测时点、结局和可用信息，再选开发、验证或更新。做预警还要约定多久预测一次。","5":"把样本量依据、数据分工、缺失处理和验证计划写进方案。","6":"训练、调参与最终评价分开。外部验证先保留原模型的结果，更新后另报。","7":"除了风险排序，还要展示预测概率是否准确。预警研究补充漏报、提前量和误报负担。","8":"先查时间窗和输入，再查代码、模型与评价。最后把可支持的结论逐一对回结果。","9":"对照 TRIPOD+AI 查漏报。研究质量和偏倚风险另用 PROBAST+AI 审查。","10":"审稿人若要求重新校准，保留原始验证，另列调整后的表现和受影响的图表。","11":"保留模型版本、输入定义和可复核的示例。模型发表不代表获准临床使用。","key-part":"核对可观察的事件数、信息延迟和验证条件。不要拿独立测试集反复试效果。"}}</script>
   </div>
   <div class="system-route-map" aria-label="研究阶段与专项 Skill 的关系图">
     <div class="system-route-board">

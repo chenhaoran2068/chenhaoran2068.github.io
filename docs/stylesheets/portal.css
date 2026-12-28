@@ -88,6 +88,15 @@
   overflow-wrap: anywhere;
 }
 
+/* Keep the translated folder and its inline comment in the same text flow. */
+.system-tree-line:has(> strong) {
+  display: block;
+}
+
+.system-tree-line > strong {
+  white-space: nowrap;
+}
+
 .system-tree-entry:hover,
 .system-tree-entry:focus,
 .system-tree-entry.is-selected {
