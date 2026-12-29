@@ -84,4 +84,7 @@
     page.querySelectorAll("[data-os-tabs], [data-db-tabs]").forEach(initializeTabs);
     initializeCopyButtons(page);
   });
+  if (navigator.clipboard) {
+    document.querySelectorAll("[data-setup-copy]").forEach(initializeCopyButtons);
+  }
 })();

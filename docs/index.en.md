@@ -27,19 +27,24 @@
   </div>
 </section>
 
-<section class="portal-section home-setup-section"><div class="section-header"><div><p class="section-context">FIRST-TIME SETUP</p><h2>Configure the current public core once</h2></div><p>Copy the prompt below into a compatible AI environment. It asks for an empty candidate workspace and does not begin real research work during setup.</p></div><pre class="home-setup-prompt"><code>Please configure the current public Research Collaboration core in a new, empty candidate workspace.
+<section class="portal-section home-setup-section"><div class="section-header"><div><p class="section-context">FIRST-TIME SETUP</p><h2>Configure the current public core once</h2></div><p>Copy the prompt to your AI. Check compatibility, then choose how to invoke the System. Setup does not start research.</p></div><div data-setup-copy data-copy-label="Copy prompt" data-copied-label="Copied"><pre class="home-setup-prompt" data-copy><code>Please configure the current public Research Collaboration core in a new, empty candidate workspace.
 
 Before creating anything, show me the proposed workspace path and wait for confirmation. Do not overwrite, migrate, read, copy, or infer from an existing workspace.
 
 After confirmation, verify this AI environment can use these exact public releases:
 - Governed Research Workspace Framework v0.6.0
-- Governed Research Workflow v1.22.0
+- Governed Research Workflow v1.23.0
 - research-paper-reading v0.3.0
 - research-ethics v1.1.1
 - Governed Engineering v0.1.1
 
-Install or configure only these public components in the candidate workspace. Do not create a real Study; read real data, papers, ethics materials, or private files; install Zotero or another external tool; create factual ethics conclusions; run analyses; submit anything; or publish anything.
+Follow the release instructions to set up the empty workspace and register only these components. Do not create a real Study, access data or private materials, install external tools, infer approvals, run analyses, submit or publish.
 
-When setup is complete, report the exact installed versions, the candidate workspace path, any unmet environment requirement, and the next user choice.</code></pre></section>
+When setup is complete, report the exact installed versions, the candidate workspace path, any unmet environment requirement, and the next user choice.
+
+Follow this release’s references/invocation-setup.md. Check that the AI finds the registered System. If it finds none or several, stop and explain. Do not install a second copy.
+1. Let me choose manual, workspace (recommended) or global use. In Codex I can name $governed-research-workflow manually. No choice means no write. Global changes need separate consent.
+2. Ask before inspecting instructions. Check working directories, nested repositories and overrides. For Codex use assets/AGENTS.research.template.md. Show the effective AGENTS.md path, scope, diff and recovery plan. Wait for approval, then back up the original or record its absence. Merge without duplicates or loss. Explain limitations on other hosts.
+3. In separate fresh chats test fictional new research, existing prediction work and punctuation only. For automatic tests do not name the Skill. Report evidence for installation, discovery, manual and automatic use separately. Mark missing evidence as unverified.</code></pre></div></section>
 
 </div>
