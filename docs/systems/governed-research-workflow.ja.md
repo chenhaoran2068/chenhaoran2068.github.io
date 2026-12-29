@@ -2,7 +2,22 @@
 
 <header class="component-header"><p class="component-kind">System</p><h1>Governed Research Workflow</h1><p>Study を、研究アイデアとデザインから実行・結果、原稿、改訂、アーカイブまで整理します。</p></header>
 
-<section class="component-section component-summary system-summary"><p>研究計画書、実行、結果、原稿、改訂の記録を長く保持する必要がある時に使う System です。これらの資料を Study 内に置き、重要な決定がどこから来たかを残します。</p><p>v1.22.0 では、AI が依頼内容から臨床予測モデルの研究を識別し、従来の手順に必要な確認項目を加えます。新規研究では進め方を確認し、進行中の研究では現在の作業から続けます。他院のモデルを検証する場合は、元のモデルと自院で調整したモデルの成績を分けて報告します。</p><p>ワークスペース配置監査は利用者が明示して実行するものであり、Study 資料を自動で走査、移動、整理しません。</p><div class="release-stamp"><span>現在の公開 Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.22.0">v1.22.0</a></strong></div></section>
+<section class="component-section component-summary system-summary">
+  <div class="system-intro"><p>研究計画書、実行、結果、原稿、改訂の記録を長く保持する必要がある時に使う System です。これらの資料を Study 内に置き、重要な決定がどこから来たかを残します。</p><p>v1.23.0 を呼び出すと、AI が依頼内容から臨床予測モデルの研究を識別し、従来の手順に必要な確認項目を加えます。新規研究では進め方を確認し、進行中の研究では現在の作業から続けます。他院のモデルを検証する場合は、元のモデルと自院で調整したモデルの成績を分けて報告します。</p><p>ワークスペース配置監査は利用者が明示して実行するものであり、Study 資料を自動で走査、移動、整理しません。</p></div>
+  <div class="release-stamp"><span>現在の公開 Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.23.0">v1.23.0</a></strong></div>
+<div class="system-invocation" aria-labelledby="invocation-title" role="group">
+  <h2 id="invocation-title">AI にこの System を使わせるには？</h2>
+  <p>まず、導入した System を AI が見つけられるか確認します。名前を指定せずに使いたい場合は、研究を行うプロジェクトだけに設定できます。</p>
+  <div class="boundary-grid">
+    <div><h3>手動で指定</h3><p>Codex では <code>$governed-research-workflow</code> に続けて依頼内容を入力します。起動ルールの追加は不要です。</p></div>
+    <div><h3>ワークスペース（推奨）</h3><p>対象のプロジェクトにだけ設定します。配下の別の Git リポジトリを開く場合は、適用範囲を再確認します。</p></div>
+    <div><h3>全体に適用（任意）</h3><p>同じ利用者の別の作業にも影響します。適用範囲を確認し、別途承認してください。</p></div>
+  </div>
+  <p>Codex では有効な <code>AGENTS.md</code> と優先される設定を確認します。差分を確認してバックアップを取り、既存の指示を残します。他の AI では対応する設定方法に従います。</p>
+  <p>新しい会話で「研究を始めたいが、テーマは未定」と伝えます。別の会話で句読点の修正だけを頼みます。研究の確認が始まるのは前者だけです。回答だけでなく、ツールの実行記録も確認します。</p>
+  <p><a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/references/invocation-setup.md">設定と復元</a> · <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/assets/AGENTS.research.template.md">起動ルールのひな形</a></p>
+</div>
+</section>
 
 <section class="component-section" aria-labelledby="study-root-naming-title"><div class="section-header"><div><p class="section-context">v1.21.1 の保守</p><h2 id="study-root-naming-title">新しい Study root の命名</h2></div><p>新しいローカル Study を作る時だけに使い、既存プロジェクトは変更しません。</p></div><div class="boundary-grid"><div><h3>統一形式</h3><p><code>Research&lt;number&gt;-&lt;lowercase-hyphenated-slug&gt;</code> を使います。<code>Research</code> は大文字の R で始め、番号を続け、テーマは小文字の英語とハイフンで書きます。</p></div><div><h3>名前は識別情報の全てではない</h3><p>root、<code>study_id</code>、<code>study_title</code>、Framework の <code>research_program_id</code> は別の項目です。Program ID は Framework の小文字規則を使い続けます。</p></div><div><h3>既存 Study はそのまま</h3><p>過去の root 表記も有効です。この規則のために既存 Study を自動走査、改名、移動、移行することはありません。</p></div></div></section>
 
@@ -18,7 +33,7 @@
   <div class="boundary-grid">
     <div><h3>確認の手順を選ぶのは誰ですか？</h3><p>研究者が選びます。観察研究の原著には基本の手順を使えます。予測モデルでは確認項目が増えます。試験、因果効果の研究、系統的レビュー、質的研究、方法論研究では別途手順を決めます。</p></div>
     <div><h3>まず結果の根拠をたどる</h3><p>研究デザイン、承認範囲、データの定義、コード、実行記録と結果を照合します。次に結果の本文と図表、方法、考察、序論、抄録、投稿資料の順に確認します。</p></div>
-    <div><h3>臨床予測モデルで追加する項目</h3><p>予測時点で使えた情報、評価データの独立性、予測確率と実際の発生率の一致を確認します。警報を出す場合は、見逃し、誤報、発生までの時間も調べます。 <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.22.0/assets/clinical-prediction-worksheet.md">予測モデル用ワークシート</a></p></div>
+    <div><h3>臨床予測モデルで追加する項目</h3><p>予測時点で使えた情報、評価データの独立性、予測確率と実際の発生率の一致を確認します。警報を出す場合は、見逃し、誤報、発生までの時間も調べます。 <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/assets/clinical-prediction-worksheet.md">予測モデル用ワークシート</a></p></div>
     <div><h3>どこまで見直しますか？</h3><p>検査結果が予測後に判明した場合は、入力情報と影響を受ける解析や結論を見直します。誤字の訂正だけで再学習は不要です。ツールは計画の記録を点検し、承認は人が行います。</p></div>
   </div>
 </section>

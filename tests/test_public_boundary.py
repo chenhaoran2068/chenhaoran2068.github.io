@@ -116,6 +116,7 @@ ALLOWED_PUBLIC_FILES = {
     "docs/release/RELEASE_NOTES_v0.5.6.md",
     "docs/release/RELEASE_NOTES_v0.5.7.md",
     "docs/release/RELEASE_NOTES_v0.5.9.md",
+    "docs/release/RELEASE_NOTES_v0.5.10.md",
     "docs/release/RELEASE_NOTES_v0.5.8.md",
     "docs/release/RELEASE_NOTES_v0.5.2.md",
     "docs/release/RELEASE_NOTES_v0.5.1.md",

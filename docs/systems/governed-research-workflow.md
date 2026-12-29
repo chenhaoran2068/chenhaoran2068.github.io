@@ -7,9 +7,21 @@
 </header>
 
 <section class="component-section component-summary system-summary">
-  <p>当一项研究需要持续保存方案、运行、结果、手稿和返修材料时，使用这个 System。它规定这些材料在 Study 内怎样组织，也保留关键决定的来处。</p>
-  <p>使用 v1.22.0 时，AI 会根据你描述的任务识别临床预测模型研究，在原有流程中补充相应检查。新研究先确认路线，已有研究从当前任务继续。比如验证外院模型时，先看原模型的表现，再单独报告本地调整后的结果。</p><p>工作区布局审查仍需由使用者主动点名，不会自动扫描、移动或清理任何 Study 材料。</p>
-  <div class="release-stamp"><span>当前公开 Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.22.0">v1.22.0</a></strong></div>
+  <div class="system-intro"><p>当一项研究需要持续保存方案、运行、结果、手稿和返修材料时，使用这个 System。它规定这些材料在 Study 内怎样组织，也保留关键决定的来处。</p>
+  <p>调用 v1.23.0 后，AI 会根据你描述的任务识别临床预测模型研究，在原有流程中补充相应检查。新研究先确认路线，已有研究从当前任务继续。比如验证外院模型时，先看原模型的表现，再单独报告本地调整后的结果。</p><p>工作区布局审查仍需由使用者主动点名，不会自动扫描、移动或清理任何 Study 材料。</p></div>
+  <div class="release-stamp"><span>当前公开 Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.23.0">v1.23.0</a></strong></div>
+<div class="system-invocation" aria-labelledby="invocation-title" role="group">
+  <h2 id="invocation-title">安装后怎样让 AI 用上它？</h2>
+  <p>下载文件后，先确认 AI 能找到这个 System。想让它在你提到研究时主动使用？可以只给当前项目加一条规则。</p>
+  <div class="boundary-grid">
+    <div><h3>手动点名</h3><p>在 Codex 中输入 <code>$governed-research-workflow</code>，再说要做什么。不新增启动规则。</p></div>
+    <div><h3>当前工作区（推荐）</h3><p>只在常用的项目里配置。若从另一个 Git 仓库打开，先确认这里的规则是否仍然生效。</p></div>
+    <div><h3>全局使用（可选）</h3><p>同一用户的其他项目也可能受到影响。先确认作用范围，再单独授权修改。</p></div>
+  </div>
+  <p>在 Codex 中，先核对实际生效的 <code>AGENTS.md</code> 和覆盖规则。保留原有内容，确认差异并备份后再改。其他 AI 工具按各自支持的方式配置。</p>
+  <p>另开对话，不点名 System，试着说“我想做一个研究，题目还没定”。再开一个对话只要求改标点。前者应先询问研究方向，后者不应启动研究。还要看工具记录；只凭回答无法确认调用。</p>
+  <p><a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/references/invocation-setup.md">配置与回退</a> · <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/assets/AGENTS.research.template.md">启动规则模板</a></p>
+</div>
 </section>
 
 <section class="component-section" aria-labelledby="study-root-naming-title">
@@ -57,7 +69,7 @@
   <div class="boundary-grid">
     <div><h3>谁来选择？</h3><p>研究人员确认审查方案。一般观察性研究可用通用顺序。预测模型有对应的专项检查；试验、因果效应、系统综述、定性和方法学研究需另行确认。</p></div>
     <div><h3>先核对结果从哪里来</h3><p>先看研究设计、批准范围和数据定义，再核对代码、运行记录和结果。之后依次看结果正文与图表、方法、讨论、引言、摘要和投稿材料。</p></div>
-    <div><h3>临床预测模型多查哪几项？</h3><p>先核对预测时间和可用信息，再查模型验证是否独立、概率是否准确。做预警时，还要核对漏报、误报和提前量。 <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.22.0/assets/clinical-prediction-worksheet.md">预测模型工作表</a></p></div>
+    <div><h3>临床预测模型多查哪几项？</h3><p>先核对预测时间和可用信息，再查模型验证是否独立、概率是否准确。做预警时，还要核对漏报、误报和提前量。 <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/assets/clinical-prediction-worksheet.md">预测模型工作表</a></p></div>
     <div><h3>改动后复查哪些内容？</h3><p>例如检验结果在预测后才回报，就要重新检查输入、受影响的分析和相关结论。只改一个错别字不需要重跑模型。校验工具只查计划记录，审查是否通过由人决定。</p></div>
   </div>
 </section>

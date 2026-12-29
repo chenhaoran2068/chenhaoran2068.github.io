@@ -131,10 +131,10 @@
 <section class="portal-section home-setup-section" aria-labelledby="home-setup-title">
   <div class="section-header">
     <div><p class="section-context">第一次配置</p><h2 id="home-setup-title">一次配置当前公开核心组件</h2></div>
-    <p>复制下面的内容给你的 AI。它会按顺序检查、下载、配置和核验当前的 Framework、System 与 Skills。</p>
+    <p>复制给 AI，先检查环境，再选择以后怎样调用 System。配置不会替你启动研究。</p>
   </div>
   <p>本次包含：Governed Research Workspace Framework、Governed Research Workflow、research-paper-reading、research-ethics，以及 Governed Engineering 技能包。历史项目、独立工具和 Zotero 等外部工具不在这次自动配置范围内。</p>
-  <pre class="home-setup-prompt"><code>我想在一个新的工作区中，一次配置 Research Collaboration 当前公开维护的核心组件。
+  <div data-setup-copy data-copy-label="复制提示词" data-copied-label="已复制"><pre class="home-setup-prompt" data-copy><code>我想在一个新的工作区中，一次配置 Research Collaboration 当前公开维护的核心组件。
 
 候选工作区根目录：[填入你的工作区绝对路径]
 目标 AI 环境：[填入名称；不确定可先检查]
@@ -144,15 +144,20 @@
 1. 先检查上述位置是否已经有工作区；若已有内容，不覆盖、不迁移，先报告实际情况并停止等待我的决定。
 2. 检查当前 AI 环境能否安装并使用以下精确公开 Release；如有不兼容，说明差异后停止，不自行替换环境或已有组件：
    - Governed Research Workspace Framework v0.6.0
-   - Governed Research Workflow v1.22.0
+   - Governed Research Workflow v1.23.0
    - research-paper-reading v0.3.0
    - research-ethics v1.1.1
    - Governed Engineering v0.1.1（含其五项成员 Skill）
-3. 按各 Release 的正式说明下载、配置并核验这些组件；建立 Framework 工作区骨架，并登记已配置的 System 与 Skills。
+3. 先展示目标位置，等我确认后按各 Release 的正式说明下载、配置并核验这些组件；建立 Framework 工作区骨架，并登记已配置的 System 与 Skills。
 4. 论文阅读默认只配置当前对话阅读。若我选择检测文献管理器，只检查是否已有；没有我的后续明确同意，不安装 Zotero 或其他外部工具。
 5. 运行各组件允许的本地验证；汇报实际安装位置、已采用版本、验证结果、尚缺条件和恢复方法。
 
-不要创建实际 Study，不读取、复制或处理真实数据、论文、伦理材料或其他私有材料；不要自动进入伦理准备、研究分析或提交发布动作。</code></pre>
+不要创建实际 Study，不读取、复制或处理真实数据、论文、伦理材料或其他私有材料；不要自动进入伦理准备、研究分析或提交发布动作。
+
+按该版本的 references/invocation-setup.md 核对 AI 能否找到已登记的 System。若找不到，或发现多份，先停止并说明原因，不要重复安装。
+1. 让我选：手动点名、当前工作区（推荐）或全局。手动时可在 Codex 点名 $governed-research-workflow。不选就不写；全局须另行授权。
+2. 如需写入，先获准查看有效规则。核对工作目录、嵌套仓库和覆盖文件。在 Codex 中参考 assets/AGENTS.research.template.md，展示生效的 AGENTS.md 路径、范围、差异和回退办法。等我确认，备份原文件或记录原先不存在，再合并。保留其他内容，不重复添加。其他工具不支持时说明限制。
+3. 用虚构问题在新对话中分别测试新研究、已有预测研究和只改标点。测试自动调用时不要点名。分别报告安装、识别、手动调用与自动调用的证据，无法确认就写“未验证”。</code></pre></div>
 </section>
 
 </div>

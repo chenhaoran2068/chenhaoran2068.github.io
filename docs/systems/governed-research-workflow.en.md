@@ -2,7 +2,22 @@
 
 <header class="component-header"><p class="component-kind">System</p><h1>Governed Research Workflow</h1><p>Organize a Study from its first idea and design through execution and results, then to a manuscript, revision, and archive.</p></header>
 
-<section class="component-section component-summary system-summary"><p>Use this System when a research project needs durable records of its protocol, runs, results, manuscript, and revision. It keeps these materials inside the Study and preserves where important decisions came from.</p><p>In v1.22.0, the assistant recognizes clinical prediction tasks from your description and adds the relevant checks to each stage. Confirm the route for a new Study or continue the current task in an existing one. When evaluating another hospital’s model, report the original performance separately from any local update.</p><p>A workspace placement audit remains explicitly caller-invoked; it does not automatically scan, move, or clean any Study material.</p><div class="release-stamp"><span>Current public Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.22.0">v1.22.0</a></strong></div></section>
+<section class="component-section component-summary system-summary">
+  <div class="system-intro"><p>Use this System when a research project needs durable records of its protocol, runs, results, manuscript, and revision. It keeps these materials inside the Study and preserves where important decisions came from.</p><p>Once invoked, the v1.23.0 assistant recognizes clinical prediction tasks from your description and adds the relevant checks to each stage. Confirm the route for a new Study or continue the current task in an existing one. When evaluating another hospital’s model, report the original performance separately from any local update.</p><p>A workspace placement audit remains explicitly caller-invoked; it does not automatically scan, move, or clean any Study material.</p></div>
+  <div class="release-stamp"><span>Current public Release</span><strong><a href="https://github.com/chenhaoran2068/governed-research-workflow/releases/tag/v1.23.0">v1.23.0</a></strong></div>
+<div class="system-invocation" aria-labelledby="invocation-title" role="group">
+  <h2 id="invocation-title">How should the AI use this System?</h2>
+  <p>First check whether the AI can find the installed System. To have it respond to research requests without naming it, start with a single project.</p>
+  <div class="boundary-grid">
+    <div><h3>Ask by name</h3><p>In Codex, type <code>$governed-research-workflow</code> followed by your task. No new instructions are needed.</p></div>
+    <div><h3>Workspace (recommended)</h3><p>Add a rule for your project. Check again when opening a separate Git repository inside it.</p></div>
+    <div><h3>Global (optional)</h3><p>This can affect other projects under your account. Review the scope and approve it separately.</p></div>
+  </div>
+  <p>For Codex, check which <code>AGENTS.md</code> and overrides apply. Review the diff, back up existing instructions and preserve other rules. Other hosts may work differently.</p>
+  <p>In a fresh chat, ask to start a study with no topic yet. In another, ask only for punctuation changes. Only the first should start research intake. Check host activity, not just the answer.</p>
+  <p><a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/references/invocation-setup.md">Setup and rollback</a> · <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/assets/AGENTS.research.template.md">Instruction template</a></p>
+</div>
+</section>
 
 <section class="component-section" aria-labelledby="study-root-naming-title"><div class="section-header"><div><p class="section-context">MAINTENANCE IN v1.21.1</p><h2 id="study-root-naming-title">How to name a new Study root</h2></div><p>Use this only when naming a new local Study; it does not alter an existing project.</p></div><div class="boundary-grid"><div><h3>One convention</h3><p>Use <code>Research&lt;number&gt;-&lt;lowercase-hyphenated-slug&gt;</code>. <code>Research</code> begins with an uppercase R, the number follows directly, and the topic slug is lowercase English joined by hyphens.</p></div><div><h3>The name is not the whole identity</h3><p>The root, <code>study_id</code>, <code>study_title</code>, and the Framework <code>research_program_id</code> are separate fields. Program IDs keep the Framework's lowercase convention.</p></div><div><h3>Existing Studies stay as they are</h3><p>Historical root spellings remain valid. Nothing automatically scans, renames, moves, or migrates an existing Study for this convention.</p></div></div></section>
 
@@ -18,7 +33,7 @@
   <div class="boundary-grid">
     <div><h3>Who selects the review plan?</h3><p>The researcher chooses. The general sequence covers observational original research. Prediction models have additional checks. Trials, causal analyses, systematic reviews, qualitative studies and methods papers need their own review plan.</p></div>
     <div><h3>Trace the results first</h3><p>Check the design, approvals, data definitions, code and run records against the results. Then review the Results text and displays, Methods, Discussion, Introduction, abstract and submission materials.</p></div>
-    <div><h3>What changes for prediction models?</h3><p>Check what was known at prediction time, how independent the evaluation was and whether predicted risks match observed outcomes. For alerts, also review missed events, false alarms and lead time. <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.22.0/assets/clinical-prediction-worksheet.md">Prediction worksheet</a></p></div>
+    <div><h3>What changes for prediction models?</h3><p>Check what was known at prediction time, how independent the evaluation was and whether predicted risks match observed outcomes. For alerts, also review missed events, false alarms and lead time. <a href="https://github.com/chenhaoran2068/governed-research-workflow/blob/v1.23.0/assets/clinical-prediction-worksheet.md">Prediction worksheet</a></p></div>
     <div><h3>What needs another look?</h3><p>A lab result reported after prediction can affect the inputs, analysis and conclusions. A spelling correction alone does not require retraining. The tool checks plan records. People decide whether to accept the work.</p></div>
   </div>
 </section>

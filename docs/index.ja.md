@@ -27,19 +27,24 @@
   </div>
 </section>
 
-<section class="portal-section home-setup-section"><div class="section-header"><div><p class="section-context">初回設定</p><h2>現在の公開中核を一度設定する</h2></div><p>以下の指示を対応する AI 環境にコピーします。空の候補ワークスペースを求めるもので、設定中に実際の研究作業は始めません。</p></div><pre class="home-setup-prompt"><code>新しい空の候補ワークスペースに、現在の公開 Research Collaboration 中核を設定してください。
+<section class="portal-section home-setup-section"><div class="section-header"><div><p class="section-context">初回設定</p><h2>現在の公開中核を一度設定する</h2></div><p>次の文章を AI に送り、利用環境を確認してから呼び出し方を選びます。設定だけで研究が始まることはありません。</p></div><div data-setup-copy data-copy-label="指示文をコピー" data-copied-label="コピー済み"><pre class="home-setup-prompt" data-copy><code>新しい空の候補ワークスペースに、現在の公開 Research Collaboration 中核を設定してください。
 
 何かを作る前に、提案するワークスペースパスを示し、私の確認を待ってください。既存ワークスペースの上書き、移行、読み取り、複製、推測はしないでください。
 
 確認後、この AI 環境が次の正確な公開 Release を使えるか確認してください。
 - Governed Research Workspace Framework v0.6.0
-- Governed Research Workflow v1.22.0
+- Governed Research Workflow v1.23.0
 - research-paper-reading v0.3.0
 - research-ethics v1.1.1
 - Governed Engineering v0.1.1
 
-候補ワークスペースには、この公開コンポーネントだけを導入または設定してください。実際の Study を作成しない、実データ・論文・倫理資料・私有ファイルを読まない、Zotero など外部ツールを導入しない、事実としての倫理結論を作らない、分析・提出・公開を行わないでください。
+正式な手順で作業空間を作り、この公開コンポーネントだけを設定・登録してください。実際の Study の作成、実データ・論文・倫理資料・非公開ファイルの閲覧、Zotero などの外部ツールの導入はしないでください。倫理審査の結果を推測したり、分析・提出・公開を行ったりしないでください。
 
-設定完了後、正確な導入版、候補ワークスペースパス、満たせない環境要件、次に私が選ぶべきことを報告してください。</code></pre></section>
+設定完了後、正確な導入版、候補ワークスペースパス、満たせない環境要件、次に私が選ぶべきことを報告してください。
+
+対象版の references/invocation-setup.md に従い、登録した System を AI が認識するか確認してください。見つからない場合や複数ある場合は、再インストールせずに作業を止めて理由を報告してください。
+1. 手動、ワークスペース（推奨）、全体から私に選ばせてください。Codex では $governed-research-workflow を手動で指定できます。未選択なら書き込みは禁止です。全体への適用には別途承認が必要です。
+2. 許可を得てから有効な指示、作業場所、配下の別リポジトリ、優先設定を確認してください。Codex では assets/AGENTS.research.template.md を参照し、有効な AGENTS.md の場所、範囲、差分、復元方法を提示してください。確認を待ち、元のファイルをバックアップするか未作成と記録してから、重複を避け既存の指示を残して統合してください。他の環境で非対応の場合は説明してください。
+3. 架空の新規研究、進行中の予測研究、句読点だけの修正を別々の新しい会話で試してください。自動呼び出しの検証では名前を指定しません。導入、認識、手動と自動の呼び出しを分けて報告し、証拠がなければ「未検証」としてください。</code></pre></div></section>
 
 </div>
